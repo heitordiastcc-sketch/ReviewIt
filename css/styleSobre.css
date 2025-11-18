@@ -1,0 +1,427 @@
+ * {
+    font-family: League Spartan, sans-serif;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+body {
+    background-color: #0F0F0F;
+    color: white;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ===== HEADER/NAVBAR ===== */
+.p-3 {
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.nav .nav-link {
+    color: rgb(197, 197, 197) !important;
+    font-weight: 600;
+    font-size: 18px;
+    padding: 8px 16px !important;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav .nav-link:hover {
+    color: white !important;
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #4a90e2, #9013fe);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav .nav-link:hover::after {
+    width: 80%;
+}
+
+/* Dropdown */
+.dropdown-menu {
+    background-color: #1A1A1A;
+    border: 1px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.dropdown-item {
+    color: white !important;
+    padding: 10px 16px;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #4f4a5e !important;
+    padding-left: 20px;
+}
+
+.dropdown-divider {
+    border-color: #333;
+}
+
+.user-avatar {
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.user-avatar:hover {
+    border-color: #4a90e2;
+    box-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+}
+
+.mb-3 {
+    margin-bottom: 0 !important;
+}
+
+.my-5 {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* ===== HERO SECTION ===== */
+.px-4.pt-5.my-5.text-center.border-bottom {
+    border-bottom: none !important;
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de partículas de fundo sutil */
+.px-4.pt-5.my-5.text-center.border-bottom::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(74, 144, 226, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(144, 19, 254, 0.1) 0%, transparent 50%);
+    z-index: -1;
+}
+
+/* Título Principal */
+.display-4 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 0%, #4a90e2 50%, #9013fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+    color: white; /* Fallback para navegadores que não suportam gradient em text */
+}
+
+.display-4::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, #4a90e2, #9013fe);
+    border-radius: 2px;
+}
+
+/* Texto de introdução - CORREÇÃO DA COR */
+.lead {
+    font-size: 1.25rem;
+    color: #e0e0e0 !important; /* Força a cor branca suave */
+    line-height: 1.8;
+    margin-bottom: 3rem !important;
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    padding: 0 1rem;
+}
+
+/* Remove qualquer cor do Bootstrap que possa estar sobrescrevendo */
+.text-body-emphasis {
+    color: #e0e0e0 !important;
+}
+
+/* Destaque para palavras-chave */
+.lead strong {
+    color: #4a90e2;
+    font-weight: 600;
+}
+
+.lead em {
+    color: #9013fe;
+    font-style: italic;
+}
+
+/* ===== VIDEO SECTION - CORREÇÃO DO QUADRO DO VÍDEO ===== */
+.overflow-hidden {
+    margin-top: 3rem;
+    position: relative;
+}
+
+.container.px-5 {
+    position: relative;
+}
+
+/* CORREÇÃO: Moldura do vídeo corrigida */
+video.img-fluid {
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Container do vídeo com efeito de borda gradiente */
+.video-container {
+    position: relative;
+    display: inline-block;
+    border-radius: 18px;
+    padding: 3px;
+    background: linear-gradient(45deg, #4a90e2, #9013fe, #4a90e2);
+    margin-bottom: 2rem;
+}
+
+.video-container video {
+    border-radius: 16px;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Efeito de hover no container do vídeo */
+.video-container {
+    transition: all 0.5s ease;
+}
+
+.video-container:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(74, 144, 226, 0.3);
+}
+
+/* ===== MISSION VALUES SECTION ===== */
+.mission-section {
+    padding: 5rem 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(26, 26, 26, 0.3) 100%);
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.mission-card {
+    background: linear-gradient(145deg, #1A1A1A, #222);
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.4s ease;
+    border: 1px solid #333;
+    position: relative;
+    overflow: hidden;
+}
+
+.mission-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #4a90e2, #9013fe);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.mission-card:hover::before {
+    transform: scaleX(1);
+}
+
+.mission-card:hover {
+    transform: translateY(-8px);
+    border-color: #4a90e2;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.mission-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #4a90e2, #9013fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.mission-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.mission-card p {
+    color: #b0b0b0 !important; /* Corrige a cor do texto */
+    line-height: 1.6;
+}
+
+/* Títulos das seções */
+.display-6 {
+    color: white !important;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.text-muted {
+    color: #b0b0b0 !important; /* Corrige a cor do texto secundário */
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+    margin-top: 4rem;
+    border-top: 1px solid #333;
+}
+
+footer .text-reset {
+    transition: all 0.3s ease;
+    color: #b0b0b0 !important;
+}
+
+footer .text-reset:hover {
+    color: #4a90e2 !important;
+    transform: translateY(-3px);
+}
+
+/* ===== ANIMAÇÕES ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.display-4 {
+    animation: fadeInUp 1s ease;
+}
+
+.lead {
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+.video-container {
+    animation: fadeInUp 1s ease 0.6s both;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+    .nav .nav-link {
+        font-size: 16px;
+        padding: 6px 12px !important;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .lead {
+        font-size: 1.1rem;
+        padding: 0 0.5rem;
+    }
+    
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .mission-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .display-6 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .px-4.pt-5.my-5.text-center.border-bottom {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+    
+    .video-container {
+        margin: 0 1rem;
+    }
+    
+    .video-container video {
+        width: 100%;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#4a90e2, #9013fe);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(#5a9ff2, #a023fe);
+}

@@ -1,0 +1,209 @@
+-- Cria o banco de dados (se não existir)
+CREATE DATABASE IF NOT EXISTS reviewit;
+USE reviewit;
+
+-- 1. TABELA USUARIO
+-- ID_User é PK e AUTO_INCREMENT
+CREATE TABLE Usuario (
+    ID_User INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+    Email_User VARCHAR(255) NOT NULL UNIQUE,
+    Password_User VARCHAR(255) NOT NULL,
+    Nickname VARCHAR(50) NOT NULL UNIQUE,
+    Imagem BLOB, -- Permitindo NULL, pois nem todo usuário terá imagem
+    Biografia VARCHAR(100), -- Permitindo NULL para simplificar o cadastro
+    Nivel_Acesso INT DEFAULT 1, -- Nível 1 como padrão (usuário comum)
+    Data DATE NOT NULL
+);
+
+-- 2. TABELA FILME
+-- Adicionando ID_TMDB e URL_Capa diretamente (conforme alterações anteriores)
+CREATE TABLE Filme (
+    ID_Filme INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+    Titulo_Filme VARCHAR(255) NOT NULL,
+    URL_Capa VARCHAR(255) NOT NULL,
+    Lancamento DATE NOT NULL,
+    Resumo VARCHAR(500) NOT NULL,
+    ID_TMDB INT UNIQUE NOT NULL
+);
+
+-- 3. TABELA JOGO
+-- Corrigindo para ser AUTO_INCREMENT, exceto para o registro 0 (Opção A)
+-- Nota: O script de inserção do registro '0' deve ser mantido
+CREATE TABLE Jogo (
+    ID_Jogo INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+    Titulo_Jogo VARCHAR(255) NOT NULL,
+    Imagem_Jogo BLOB, 
+    Lancamento DATE NOT NULL,
+    Resumo VARCHAR(500) NOT NULL
+);
+
+-- INSERÇÃO DA LINHA CORREÇÃO (ID_Jogo = 0) para evitar FK error em ComentarioXTipo e AvaliacaoXTipo
+INSERT INTO Jogo (ID_Jogo, Titulo_Jogo, Imagem_Jogo, Lancamento, Resumo) 
+VALUES (0, 'N/A (Filme Link)', NULL, '1900-01-01', 'Registro placeholder usado para vincular avaliações de filmes.');
+-- Reinicia o AUTO_INCREMENT para começar a contar do 1 (ou próximo disponível)
+ALTER TABLE Jogo AUTO_INCREMENT = 1;
+
+
+-- 4. TABELA AVALIACAO
+-- Corrigido para ID_Avaliacao ser AUTO_INCREMENT
+CREATE TABLE Avaliacao (
+    ID_Avaliacao INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+    Estrelas INT NOT NULL,
+    Data DATE NOT NULL,
+    ID_User INT NOT NULL,
+    FOREIGN KEY (ID_User) REFERENCES Usuario(ID_User),
+    CONSTRAINT CK_Avaliacao_Estrelas CHECK (Estrelas BETWEEN 1 AND 5)
+);
+
+-- 5. TABELA AVALIACAOXIPO (Tabela de Vínculo Avaliação)
+-- ID_AT agora é AUTO_INCREMENT
+CREATE TABLE AvaliacaoXTipo (
+    ID_AT INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+    ID_Jogo INT NOT NULL,
+    ID_Filme INT NOT NULL,
+    ID_User INT NOT NULL,
+    ID_Avaliacao INT NOT NULL,
+    FOREIGN KEY (ID_Jogo) REFERENCES Jogo(ID_Jogo),
+    FOREIGN KEY (ID_Filme) REFERENCES Filme(ID_Filme),
+    FOREIGN KEY (ID_User) REFERENCES Usuario(ID_User),
+    FOREIGN KEY (ID_Avaliacao) REFERENCES Avaliacao(ID_Avaliacao)
+);
+
+-- 6. TABELA COMENTARIO
+-- Removida a FK incorreta (Estrelas -> Avaliacao.ID_Avaliacao)
+CREATE TABLE Comentario (
+    ID_Comentario INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+    Curtidas INT DEFAULT 0 NOT NULL,
+    Text VARCHAR(255) NOT NULL,
+    Data DATE NOT NULL,
+    ID_User INT NOT NULL,
+    Estrelas INT NOT NULL,
+    CONSTRAINT CK_Comentario_Estrelas CHECK (Estrelas BETWEEN 1 AND 5),
+    FOREIGN KEY (ID_User) REFERENCES Usuario(ID_User)
+);
+
+-- 7. TABELA COMENTARIOXTIPO (Tabela de Vínculo Comentário)
+-- ID_CT agora é AUTO_INCREMENT
+CREATE TABLE ComentarioXTipo (
+    ID_CT INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+    ID_Jogo INT NOT NULL,
+    ID_Filme INT NOT NULL,
+    ID_User INT NOT NULL,
+    ID_Comentario INT NOT NULL,
+    FOREIGN KEY (ID_Jogo) REFERENCES Jogo(ID_Jogo),
+    FOREIGN KEY (ID_Filme) REFERENCES Filme(ID_Filme),
+    FOREIGN KEY (ID_User) REFERENCES Usuario(ID_User),
+    FOREIGN KEY (ID_Comentario) REFERENCES Comentario(ID_Comentario)
+);
+
+-- 8. TABELA RESPOSTA
+-- ID_Resposta deveria ser AUTO_INCREMENT. Adicionado o auto_increment.
+CREATE TABLE Resposta (
+    ID_Resposta INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+    Text VARCHAR(255) NOT NULL,
+    Data DATE NOT NULL,
+    ID_User INT NOT NULL,
+    ID_Comentario INT NOT NULL,
+    FOREIGN KEY (ID_User) REFERENCES Usuario(ID_User),
+    FOREIGN KEY (ID_Comentario) REFERENCES Comentario(ID_Comentario)
+);
+
+-- TABELAS DE FAVORITOS (Vínculos muitos-para-muitos são melhores)
+-- MANTIDAS como estavam, mas lembre-se que estas são redundantes se já tiver as IDs nas FK
+CREATE TABLE FilmeFavorito (
+    ID_Filme INT NOT NULL,
+    Imagem_Filme BLOB,
+    Titulo_Filme VARCHAR(255) NOT NULL,
+    FOREIGN KEY (ID_Filme) REFERENCES Filme(ID_Filme)
+);
+
+CREATE TABLE JogoFavorito (
+    ID_Jogo INT NOT NULL,
+    Imagem_Jogo BLOB,
+    Titulo_Jogo VARCHAR(255) NOT NULL,
+    FOREIGN KEY (ID_Jogo) REFERENCES Jogo(ID_Jogo)
+);
+
+-- COMANDOS DE ATUALIZAÇÃO FINAL
+-- ATUALIZAÇÃO DO NÍVEL DE ACESSO
+UPDATE Usuario
+SET Nivel_Acesso = 2
+WHERE ID_User = 5;
+
+INSERT INTO Jogo (ID_Jogo, Titulo_Jogo, Imagem_Jogo, Lancamento, Resumo) 
+VALUES (0, 'N/A (Filme Link)', NULL, '1900-01-01', 'Registro placeholder usado para vincular avaliações de filmes.')
+ON DUPLICATE KEY UPDATE Titulo_Jogo = Titulo_Jogo;
+
+-- 1. Remove a Chave Estrangeira ID_Jogo (Pode ser necessário dependendo da versão do MySQL)
+ALTER TABLE ComentarioXTipo DROP FOREIGN KEY comentarioxtipo_ibfk_1;
+
+-- 2. Modifica a coluna ID_Jogo para aceitar NULL
+ALTER TABLE ComentarioXTipo MODIFY COLUMN ID_Jogo INT NULL;
+
+-- 3. Recria a Chave Estrangeira (Obrigatório se você a removeu no passo 1)
+ALTER TABLE ComentarioXTipo 
+ADD CONSTRAINT comentarioxtipo_ibfk_1 
+FOREIGN KEY (ID_Jogo) 
+REFERENCES Jogo(ID_Jogo);
+
+-- 1. Remove a Chave Estrangeira ID_Jogo (O nome pode variar, verifique se necessário)
+-- ALTER TABLE AvaliacaoXTipo DROP FOREIGN KEY avaliacaoxtipo_ibfk_1; -- Use este se o nome for esse
+-- Se não tiver certeza do nome da FK:
+ALTER TABLE AvaliacaoXTipo DROP FOREIGN KEY avaliacaoxtipo_ibfk_1;
+
+-- 2. Modifica a coluna ID_Jogo para aceitar NULL
+ALTER TABLE AvaliacaoXTipo MODIFY COLUMN ID_Jogo INT NULL;
+
+-- 3. Recria a Chave Estrangeira
+ALTER TABLE AvaliacaoXTipo 
+ADD CONSTRAINT avaliacaoxtipo_ibfk_1 
+FOREIGN KEY (ID_Jogo) 
+REFERENCES Jogo(ID_Jogo);
+
+ALTER TABLE Jogo
+ADD COLUMN ID_GIANTBOMB INT; -- Removido UNIQUE NOT NULL temporariamente
+
+ALTER TABLE Jogo
+ADD COLUMN URL_Capa VARCHAR(255);
+
+-- Assumindo que o nome da sua tabela é 'Avaliacoes'
+ALTER TABLE AvaliacaoXTipo
+MODIFY ID_Filme INT NULL;
+
+
+select * from FilmeFavorito;
+
+
+
+
+-- 1. Remove a Chave Estrangeira ID_Filme (O nome pode variar, verifique se necessário)
+-- Use este se for o nome mais comum:
+ALTER TABLE ComentarioXTipo DROP FOREIGN KEY comentarioxtipo_ibfk_2; 
+-- Se o nome for diferente, substitua pelo nome correto da FK.
+
+-- 2. Modifica a coluna ID_Filme para aceitar NULL
+ALTER TABLE ComentarioXTipo MODIFY COLUMN ID_Filme INT NULL;
+
+-- 3. Recria a Chave Estrangeira (Obrigatório se você a removeu no passo 1)
+ALTER TABLE ComentarioXTipo 
+ADD CONSTRAINT comentarioxtipo_ibfk_2
+FOREIGN KEY (ID_Filme) 
+REFERENCES Filme(ID_Filme);
+
+
+
+-- 1. Remove a Chave Estrangeira ID_Filme
+-- Use este se for o nome mais comum:
+ALTER TABLE AvaliacaoXTipo DROP FOREIGN KEY avaliacaoxtipo_ibfk_2; 
+-- Se o nome for diferente, substitua pelo nome correto da FK.
+
+-- 2. Modifica a coluna ID_Filme para aceitar NULL
+ALTER TABLE AvaliacaoXTipo MODIFY COLUMN ID_Filme INT NULL;
+
+-- 3. Recria a Chave Estrangeira
+ALTER TABLE AvaliacaoXTipo 
+ADD CONSTRAINT avaliacaoxtipo_ibfk_2
+FOREIGN KEY (ID_Filme) 
+REFERENCES Filme(ID_Filme);
+
+select * from usuario;

@@ -1,0 +1,55 @@
+ body {
+     background-color: #0F0F0F;
+     color: white;
+     font-family: 'League Spartan', sans-serif;
+ }
+
+ .form-control,
+ .form-control:focus,
+ .form-select,
+ .form-select:focus {
+     background-color: #1A1A1A;
+     color: white;
+     border: 1px solid #4f4a5e;
+ }
+
+ .btn-primary {
+     background-color: #4f4a5e;
+     border: none;
+ }
+
+ .btn-primary:hover {
+     background-color: #3b3644;
+ }
+
+ .content-result {
+     background-color: #1A1A1A;
+     padding: 15px;
+     margin-bottom: 10px;
+     border-radius: 8px;
+     display: flex;
+     align-items: center;
+ }
+
+ .content-result img {
+     margin-right: 15px;
+     border-radius: 5px;
+ }
+
+ .game-tag {
+     background-color: #28a745;
+     color: white;
+     padding: 2px 8px;
+     border-radius: 4px;
+     font-size: 0.8em;
+     margin-left: 10px;
+ }
+
+ .movie-tag {
+     background-color: #007bff;
+     color: white;
+     padding: 2px 8px;
+     border-radius: 4px;
+     font-size: 0.8em;
+     margin-left: 10px;
+ }

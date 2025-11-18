@@ -1,0 +1,41 @@
+* {
+    font-family: League Spartan, sans-serif;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    /* Define o texto padrão como branco para o dark mode */
+    color: white; 
+}
+
+body {
+    background-color: #121212; /* Fundo preto suave */
+    min-height: 100vh; /* Garante que o fundo cubra toda a altura */
+    display: flex; /* Centraliza o conteúdo se precisar */
+    justify-content: center;
+    align-items: center;
+}
+
+.box-area {
+    width: 800px;
+    height: 500px;
+    max-width: 100%;
+    background-color: #1e1e1e; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5); 
+    border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+    .box-area {
+        width: 100% !important;
+        height: auto !important;
+        min-width: 0;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 10p;
+        padding: 0;
+    }
+    .left-box, .right-box {
+        border-radius: 0 !important;
+        padding: 24px 8px !important;
+    }
+}
